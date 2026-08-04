@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FamCare - Healthcare Meets Convenience</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="../photos/Famlogo.png" alt="FamCare Logo"> FamCare
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#services">Services</a>
+                <a href="#doctors">Doctors</a>
+                <a href="#booking">Book Appointment</a>
+                <a href="#about">About</a>
+                <button id="navEmergencyBtn" class="btn-emergency"><i class="fa-solid fa-truck-medical"></i> EMERGENCY</button>
+                <div id="authNavContainer">
+                    <a href="login.html" class="btn btn-primary" style="padding: 8px 16px;">Login / Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" style="margin-top: 70px; padding: 120px 0; background: url('../photos/home_bg.jpg') center/cover no-repeat; position: relative;">
+        <!-- Dark overlay to ensure text is readable over the medical background -->
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.7); z-index: 1;"></div>
+        
+        <div class="container grid-2 align-items-center" style="position: relative; z-index: 2;">
+            <div>
+                <h1 style="margin-bottom: 20px; color: white;">Healthcare Meets Convenience</h1>
+                <p style="font-size: 1.2rem; margin-bottom: 30px; color: #E2E8F0;">Book appointments, consult with top doctors, and manage your medical records seamlessly from one platform.</p>
+                <div class="d-flex gap-1">
+                    <a href="#booking" class="btn btn-primary">Book Now</a>
+                    <a href="#services" class="btn btn-secondary" style="border-color: white; color: white;">Learn More</a>
+                </div>
+            </div>
+            <div style="background: var(--gradient-accent); border-radius: 20px; padding: 40px; color: white;">
+                <div class="grid-2">
+                    <div class="card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white;">
+                        <h2 style="color: white;">100+</h2>
+                        <p style="color: #E2E8F0;">Verified Doctors</p>
+                    </div>
+                    <div class="card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white;">
+                        <h2 style="color: white;">50+</h2>
+                        <p style="color: #E2E8F0;">Clinics</p>
+                    </div>
+                    <div class="card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white; grid-column: span 2;">
+                        <h2 style="color: white;">10k+</h2>
+                        <p style="color: #E2E8F0;">Happy Patients</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+        <div class="container text-center">
+            <h2 class="mb-1">Our Core Services</h2>
+            <p class="mb-3">Everything you need under one digital roof</p>
+            <div class="grid-3">
+                <div class="card">
+                    <i class="fa-solid fa-calendar-check fa-2x text-teal mb-1"></i>
+                    <h3>Instant Booking</h3>
+                    <p>Find available slots and book appointments in seconds.</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-user-doctor fa-2x text-teal mb-1"></i>
+                    <h3>Expert Consultations</h3>
+                    <p>Connect with vetted and experienced professionals.</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-file-medical fa-2x text-teal mb-1"></i>
+                    <h3>Digital Records</h3>
+                    <p>Access your health history securely anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors -->
+    <section id="doctors" style="background: white;">
+        <div class="container">
+            <div class="text-center mb-3">
+                <h2>Our Specialists</h2>
+                <p>Meet our highly rated medical professionals</p>
+            </div>
+            <div class="grid-3" id="doctorsGrid">
+                <!-- Doctors populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Booking -->
+    <section id="booking" style="background: var(--bg-soft);">
+        <div class="container grid-2 align-items-center">
+            <div>
+                <h2 class="mb-1">Book an Appointment</h2>
+                <p class="mb-2">Select a specialist and schedule your visit hassle-free.</p>
+                <form id="bookingForm" class="card">
+                    <div class="form-group">
+                        <label>Select Doctor</label>
+                        <select id="bookDoctor" class="form-control" required>
+                            <option value="">Choosing a doctor...</option>
+                        </select>
+                    </div>
+                    <div class="form-group grid-2">
+                        <div>
+                            <label>Date</label>
+                            <input type="date" id="bookDate" class="form-control" required>
+                        </div>
+                        <div>
+                            <label>Time</label>
+                            <input type="time" id="bookTime" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Reason for Visit</label>
+                        <textarea id="bookReason" class="form-control" rows="3" placeholder="Briefly describe your symptoms" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm Booking</button>
+                    <p id="bookingAuthMsg" class="text-error" style="display:none; color: var(--error); font-size: 0.9rem; margin-top: 10px;">Please login as a patient to book an appointment.</p>
+                </form>
+            </div>
+            <div class="card" style="background: var(--gradient-accent); color: black;">
+                <h3 style="color: rgb(44, 116, 168); margin-bottom: 20px;">Why Book With Us?</h3>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 15px;">
+                    <li><i class="fa-solid fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> Verified Specialists</li>
+                    <li><i class="fa-solid fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> Zero Wait Time Guarantee</li>
+                    <li><i class="fa-solid fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> Cancel anytime before 24h</li>
+                    <li><i class="fa-solid fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> Direct syncing with your records</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="background: white;">
+        <div class="container grid-2 align-items-center">
+            <div>
+                <img src="../photos/home_bg_2.jpg" alt="FamCare Heart" style="width:80%; border-radius: var(--radius-card); box-shadow: var(--shadow-hover); object-fit: cover; aspect-ratio: 4/3;">
+            </div>
+            <div>
+                <h2 class="mb-1">About FamCare</h2>
+                <p class="mb-2">We strive to bring the best healthcare experiences directly to your fingertips. With state-of-the-art infrastructure and top-tier professionals, your health is always in good hands.</p>
+                <div class="grid-2 text-center" style="gap: 10px;">
+                    <div class="card p-2 text-teal">
+                        <h3 class="text-teal">15+</h3>
+                        <p>Years Experience</p>
+                    </div>
+                    <div class="card p-2 text-teal">
+                        <h3 class="text-teal">99%</h3>
+                        <p>Success Rate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--text-primary); color: white; padding: 60px 0;">
+        <div class="container grid-3">
+            <div>
+                <h3 style="color: white; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <img src="../photos/Famlogo.png" alt="FamCare Logo" style="height: 30px;"> FamCare
+                </h3>
+                <p style="color: #94A3B8; margin-bottom: 20px;">Your health, our priority. Simplifying healthcare management.</p>
+                <div style="font-size: 1.5rem; display: flex; gap: 15px;">
+                    <a href="#" style="color: #94A3B8;"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" style="color: #94A3B8;"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" style="color: #94A3B8;"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 20px;">Links</h4>
+                <p><a href="#services" style="color: #94A3B8; text-decoration: none;">Services</a></p>
+                <p><a href="#doctors" style="color: #94A3B8; text-decoration: none;">Doctors</a></p>
+                <p><a href="#booking" style="color: #94A3B8; text-decoration: none;">Booking</a></p>
+                <p><a href="#about" style="color: #94A3B8; text-decoration: none;">About</a></p>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 20px;">Contact</h4>
+                <p style="color: #94A3B8; margin-bottom: 10px;"><i class="fa-solid fa-envelope"></i> support@famcare.com</p>
+                <p style="color: #94A3B8; margin-bottom: 10px;"><i class="fa-solid fa-phone"></i> 1-800-FAM-CARE</p>
+                <p style="color: #94A3B8;"><i class="fa-solid fa-location-dot"></i> 123 Ahmedabad, IN</p>
+            </div>
+        </div>
+        <div class="container text-center" style="margin-top: 40px; border-top: 1px solid #334155; padding-top: 20px;">
+            <p style="color: #94A3B8; font-size: 0.9rem;">&copy; 2026 FamCare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- AI Chatbot Widget -->
+    <button class="chatbot-fab" id="chatbotFab" title="Chat with FamCare Assistant">
+        <i class="fa-solid fa-comment-dots"></i>
+    </button>
+
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <div class="chatbot-header-avatar">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+            <div class="chatbot-header-info">
+                <h4>FamCare Assistant</h4>
+                <small>Online | AI Powered</small>
+            </div>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="chat-msg bot">
+                Hello! 👋 I'm your FamCare assistant. How can I help you today?
+                <span class="chat-time">Just now</span>
+            </div>
+        </div>
+        <div class="chat-suggestions" id="chatSuggestions">
+            <button class="chat-chip">Fever symptoms</button>
+            <button class="chat-chip">Book appointment</button>
+            <button class="chat-chip">Emergency help</button>
+        </div>
+        <form class="chatbot-input" id="chatbotForm">
+            <input type="text" id="chatbotInput" placeholder="Type a message..." autocomplete="off">
+            <button type="submit" id="chatbotSend"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </div>
+
+    <!-- Emergency Modal -->
+    <div class="modal-overlay" id="emergencyModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-triangle-exclamation text-error"></i> Emergency Support</h3>
+                <button class="modal-close" id="closeEmergencyModal">&times;</button>
+            </div>
+            <div class="emergency-modal-content">
+                <i class="fa-solid fa-circle-exclamation emergency-icon-large"></i>
+                <h3 class="mb-1">Need Immediate Help?</h3>
+                <p>If this is a life-threatening emergency, please call the national helpline immediately.</p>
+                
+                <div class="emergency-actions">
+                    <a href="tel:108" class="emergency-action-card" id="callAmbulance">
+                        <i class="fa-solid fa-ambulance"></i>
+                        <div>
+                            <span class="action-label">Call Ambulance (108)</span>
+                            <span class="action-detail">Quick connection to emergency services</span>
+                        </div>
+                    </a>
+                    <div class="emergency-action-card" id="requestEmergencyBtn">
+                        <i class="fa-solid fa-bell"></i>
+                        <div>
+                            <span class="action-label">Alert FamCare Team</span>
+                            <span class="action-detail">Notify our medical staff of your situation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="emergencyStatus" style="display: none;">
+                    <!-- Populated after clicking Alert Team -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

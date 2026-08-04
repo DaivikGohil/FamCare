@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FamCare</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Back to home -->
+    <a href="index.html" style="position: absolute; top: 20px; left: 20px; color: var(--text-primary); text-decoration: none; font-weight: 600;">
+        <i class="fa-solid fa-arrow-left"></i> Back to Home
+    </a>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="text-center mb-2">
+                <a href="index.html" style="display: flex; justify-content: center; margin-bottom: 20px;">
+                    <img src="../photos/Famlogo.png" alt="FamCare Logo" style="height: 60px;">
+                </a>
+                <h2 id="authTitle">Welcome</h2>
+                <p id="authSubtitle">Please enter your details to sign in.</p>
+            </div>
+
+            <!-- Role Selection -->
+            <div class="d-flex gap-1 mb-2">
+                <button class="btn btn-primary" style="flex: 1;" id="btnPatientRole">Patient</button>
+                <button class="btn btn-secondary" style="flex: 1;" id="btnDoctorRole">Doctor</button>
+                <button class="btn btn-secondary" style="flex: 1;" id="btnAdminRole">Admin</button>
+            </div>
+
+            <!-- Form -->
+            <form id="authForm">
+                <!-- Signup Only Fields -->
+                <div id="signupFields" style="display: none;">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="John Doe">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                        <i class="fa-solid fa-eye" id="togglePassword" style="position: absolute; right: 15px; top: 15px; cursor: pointer; color: var(--text-secondary);"></i>
+                    </div>
+                </div>
+
+                <!-- Doctor Signup Extra Fields -->
+                <div id="doctorFields" style="display: none;">
+                    <div class="form-group">
+                        <label>Specialty</label>
+                        <input type="text" id="specialty" class="form-control" placeholder="e.g. Cardiologist">
+                    </div>
+                    <div class="form-group">
+                        <label>License Number</label>
+                        <input type="text" id="license" class="form-control" placeholder="e.g. MD12345">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;" id="submitBtn">Sign In</button>
+            </form>
+
+            <div class="text-center" style="margin-top: 20px; font-size: 0.9rem;">
+                <p id="toggleAuthModeText">Don't have an account? <a href="#" id="toggleAuthMode" class="text-teal" style="font-weight: 600;">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>

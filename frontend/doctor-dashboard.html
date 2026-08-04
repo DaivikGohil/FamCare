@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - FamCare</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="logo" style="margin-bottom: 40px; padding-left: 10px;">
+                <img src="../photos/Famlogo.png" alt="FamCare Logo" style="height: 40px;"> FamCare
+            </a>
+            <nav class="sidebar-nav">
+                <a href="#" data-section="dashboard" class="active"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                <a href="#" data-section="patients"><i class="fa-solid fa-users"></i> My Patients</a>
+                <a href="#" data-section="appointments"><i class="fa-solid fa-calendar"></i> Appointments</a>
+                <a href="#" data-section="records"><i class="fa-solid fa-file-medical"></i> Records</a>
+                <a href="#" id="logoutBtn" style="color: var(--error); margin-top: auto;">
+                    <i class="fa-solid fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Topbar -->
+            <div class="topbar">
+                <h2 id="pageTitle">Dashboard</h2>
+                <div class="user-profile-mini">
+                    <span id="welcomeName" style="font-weight: 600;">Dr. Name</span>
+                    <div class="avatar" id="avatarInitial">D</div>
+                </div>
+            </div>
+
+            <!-- Sections (SPA) -->
+            
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="spa-section active" style="padding: 0;">
+                <div class="grid-4 mb-2">
+                    <div class="card p-4">
+                        <h4 class="text-secondary">Total Patients</h4>
+                        <h2 class="mb-1" id="statPatients">...</h2>
+                    </div>
+                    <div class="card p-4">
+                        <h4 class="text-secondary">Today's Appointments</h4>
+                        <h2 class="mb-1" id="statAppointments">...</h2>
+                    </div>
+                    <div class="card p-4">
+                        <h4 class="text-secondary">Records Reviewed</h4>
+                        <h2 class="mb-1" id="statRecords">...</h2>
+                    </div>
+                    <div class="card p-4">
+                        <h4 class="text-secondary">Rating</h4>
+                        <h2 class="mb-1">4.8 <i class="fa-solid fa-star text-warning" style="font-size: 1rem;"></i></h2>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Patients Section -->
+            <section id="patients" class="spa-section" style="display: none; padding: 0;">
+                <div class="card">
+                    <div class="d-flex justify-content-between mb-2 align-items-center">
+                        <h3 class="m-0">Patient Directory</h3>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patientsTableBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Appointments Section -->
+            <section id="appointments" class="spa-section" style="display: none; padding: 0;">
+                <div class="card">
+                    <h3 class="mb-2">Upcoming Appointments</h3>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Patient</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointmentsTableBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Records Section -->
+            <section id="records" class="spa-section" style="display: none; padding: 0;">
+                <div class="card">
+                    <div class="d-flex justify-content-between mb-2">
+                        <h3 class="m-0">Medical Records Directory</h3>
+                        <button class="btn btn-primary btn-sm" id="btnUploadRecord"><i class="fa-solid fa-upload"></i> Upload PDF</button>
+                    </div>
+                    <div class="grid-3" id="recordsGrid">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Upload Record Modal -->
+    <div class="modal-overlay" id="uploadModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Upload Medical Record</h3>
+                <button class="modal-close" id="closeUploadModalBtn">&times;</button>
+            </div>
+            <div id="uploadModalBody">
+                <form id="uploadRecordForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label>Patient ID</label>
+                        <input type="number" name="patient_id" class="form-control" required placeholder="Enter Patient ID">
+                    </div>
+                    <div class="form-group">
+                        <label>Record Type / Title</label>
+                        <input type="text" name="type" class="form-control" required placeholder="e.g., Blood Test Report">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea name="description" class="form-control" rows="3" placeholder="Brief details about the record"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>PDF File</label>
+                        <input type="file" name="pdf" class="form-control" accept="application/pdf" required>
+                    </div>
+                    <div style="text-align: right; margin-top: 15px;">
+                        <button type="submit" class="btn btn-primary">Upload Record</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generic Action Modal -->
+    <div class="modal-overlay" id="actionModal">
+        <div class="modal" style="max-width: 600px; max-height: 85vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h3 id="modalTitle">Action Details</h3>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+            <div id="actionModalBody">
+                <p>Modal content goes here...</p>
+            </div>
+            <div style="margin-top: 20px; text-align: right;">
+                <button class="btn btn-secondary" id="closeModalBtn2">Close</button>
+                <button class="btn btn-primary" id="confirmModalBtn" style="display: none;">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="doctor-dashboard.js"></script>
+</body>
+</html>
